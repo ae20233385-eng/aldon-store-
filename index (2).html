@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدون × CR7 | متجر الملابس الشبابية</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { font-family: 'Cairo', sans-serif; }
+
+  .zara-btn {
+    background: #000;
+    color: #fff;
+    padding: 14px 40px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+  .zara-btn:hover { background: #333; }
+
+  .zara-btn-outline {
+    background: transparent;
+    color: #000;
+    border: 1px solid #000;
+    padding: 12px 32px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .zara-btn-outline:hover { background: #000; color: #fff; }
+
+  .zara-link {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: #000;
+    text-decoration: none;
+    position: relative;
+  }
+  .zara-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #000;
+    transition: width 0.3s ease;
+  }
+  .zara-link:hover::after { width: 100%; }
+
+  .product-card {
+    transition: all 0.4s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+  }
+  .product-card .add-btn {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+  }
+  .product-card:hover .add-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .zara-input {
+    border: none;
+    border-bottom: 1px solid #000;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.3s ease;
+  }
+  .zara-input:focus { border-bottom-width: 2px; }
+
+  .zara-select {
+    border: none;
+    border-bottom: 1px solid #000;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .admin-access {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: #000;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+  }
+  .admin-access:hover {
+    transform: scale(1.1);
+    background: #333;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: #000; }
+
+  .zara-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #000;
+    color: #fff;
+    padding: 16px 32px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.4s ease;
+  }
+  .zara-toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .zara-table th {
+    text-align: right;
+    padding: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e5e5e5;
+    color: #666;
+  }
+  .zara-table td {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+  }
+  .zara-table tr:hover td {
+    background: #fafafa;
+  }
+
+  .order-row {
+    transition: all 0.2s ease;
+  }
+  .order-row:hover {
+    background: #f9f9f9;
+  }
+  .order-status-new {
+    background: #000;
+    color: #fff;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .order-status-contacted {
+    background: #4a4a4a;
+    color: #fff;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .order-status-done {
+    background: #e0e0e0;
+    color: #666;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ===== USER VIEW ===== -->
+<div id="userView">
+
+  <!-- Top Bar -->
+  <div class="bg-black text-white text-[11px] py-2.5 text-center tracking-[2px] font-medium">
+    شحن مجاني للطلبات فوق 1500 جنيه | الدون × CR7
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <button class="lg:hidden" onclick="toggleMobileMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span class="text-2xl font-black tracking-tight">الدون</span>
+        <span class="text-[10px] font-bold bg-black text-white px-2 py-0.5">CR7</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-10">
+        <a href="#new" class="zara-link">جديد</a>
+        <a href="#men" class="zara-link">رجالي</a>
+        <a href="#women" class="zara-link">حريمي</a>
+        <a href="#shoes" class="zara-link">أحذية</a>
+        <a href="#accessories" class="zara-link">إكسسوارات</a>
+      </nav>
+
+      <div class="flex items-center gap-6">
+        <span class="hidden md:block text-xs text-gray-500 cursor-pointer hover:text-black transition">بحث</span>
+        <button onclick="toggleCart()" class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span id="cartBadge" class="absolute -top-2 -right-2 bg-black text-white text-[10px] w-4 h-4 flex items-center justify-center font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative h-[85vh] overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=1920&h=1080&fit=crop" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+    <div class="absolute bottom-16 right-8 md:right-16 text-white">
+      <h2 class="text-5xl md:text-7xl font-black mb-3 tracking-tight">مجموعة الصيف</h2>
+      <p class="text-lg md:text-xl mb-8 opacity-90 font-light">أناقة لا تُضاهى بأسلوب الدون</p>
+      <button onclick="scrollToSection('new')" class="zara-btn">اكتشف المزيد</button>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <h3 class="text-2xl font-black mb-10 text-center tracking-tight">تسوق حسب القسم</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div onclick="scrollToSection('men')" class="group cursor-pointer overflow-hidden aspect-[3/4] relative">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&h=600&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition"></div>
+        <span class="absolute bottom-5 right-5 text-white font-bold text-lg">رجالي</span>
+      </div>
+      <div onclick="scrollToSection('women')" class="group cursor-pointer overflow-hidden aspect-[3/4] relative">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=600&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition"></div>
+        <span class="absolute bottom-5 right-5 text-white font-bold text-lg">حريمي</span>
+      </div>
+      <div onclick="scrollToSection('shoes')" class="group cursor-pointer overflow-hidden aspect-[3/4] relative">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=600&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition"></div>
+        <span class="absolute bottom-5 right-5 text-white font-bold text-lg">أحذية</span>
+      </div>
+      <div onclick="scrollToSection('accessories')" class="group cursor-pointer overflow-hidden aspect-[3/4] relative">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&h=600&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition"></div>
+        <span class="absolute bottom-5 right-5 text-white font-bold text-lg">إكسسوارات</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <main class="max-w-7xl mx-auto px-6 pb-20 space-y-24">
+
+    <section id="new" class="scroll-mt-24">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <span class="text-[11px] font-semibold text-gray-400 tracking-[2px] uppercase">New Collection</span>
+          <h3 class="text-3xl font-black mt-1 tracking-tight">وصل حديثاً</h3>
+        </div>
+        <button class="text-xs font-bold border-b border-black pb-1 hover:text-gray-600 transition">عرض الكل</button>
+      </div>
+      <div id="newGrid" class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10"></div>
+    </section>
+
+    <section id="men" class="scroll-mt-24">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <span class="text-[11px] font-semibold text-gray-400 tracking-[2px] uppercase">Men</span>
+          <h3 class="text-3xl font-black mt-1 tracking-tight">رجالي</h3>
+        </div>
+        <button class="text-xs font-bold border-b border-black pb-1 hover:text-gray-600 transition">عرض الكل</button>
+      </div>
+      <div id="menGrid" class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10"></div>
+    </section>
+
+    <section id="women" class="scroll-mt-24">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <span class="text-[11px] font-semibold text-gray-400 tracking-[2px] uppercase">Women</span>
+          <h3 class="text-3xl font-black mt-1 tracking-tight">حريمي</h3>
+        </div>
+        <button class="text-xs font-bold border-b border-black pb-1 hover:text-gray-600 transition">عرض الكل</button>
+      </div>
+      <div id="womenGrid" class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10"></div>
+    </section>
+
+    <section id="shoes" class="scroll-mt-24">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <span class="text-[11px] font-semibold text-gray-400 tracking-[2px] uppercase">Footwear</span>
+          <h3 class="text-3xl font-black mt-1 tracking-tight">أحذية</h3>
+        </div>
+        <button class="text-xs font-bold border-b border-black pb-1 hover:text-gray-600 transition">عرض الكل</button>
+      </div>
+      <div id="shoesGrid" class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10"></div>
+    </section>
+
+    <section id="accessories" class="scroll-mt-24">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <span class="text-[11px] font-semibold text-gray-400 tracking-[2px] uppercase">Accessories</span>
+          <h3 class="text-3xl font-black mt-1 tracking-tight">إكسسوارات</h3>
+        </div>
+        <button class="text-xs font-bold border-b border-black pb-1 hover:text-gray-600 transition">عرض الكل</button>
+      </div>
+      <div id="accessoriesGrid" class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-2xl font-black">الدون</span>
+            <span class="text-[10px] font-bold bg-white text-black px-2 py-0.5">CR7</span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed">أزياء فاخرة بأسلوب كريستيانو رونالدو. جودة عالمية بتصميم عصري.</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4 text-sm tracking-wide">مساعدة</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition">الشحن والتوصيل</a></li>
+            <li><a href="#" class="hover:text-white transition">الإرجاع والاستبدال</a></li>
+            <li><a href="#" class="hover:text-white transition">طرق الدفع</a></li>
+            <li><a href="#" class="hover:text-white transition">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4 text-sm tracking-wide">الشركة</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition">من نحن</a></li>
+            <li><a href="#" class="hover:text-white transition">المتاجر</a></li>
+            <li><a href="#" class="hover:text-white transition">الوظائف</a></li>
+            <li><a href="#" class="hover:text-white transition">الصحافة</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4 text-sm tracking-wide">تابعنا</h4>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center hover:bg-white hover:text-black transition text-xs font-bold">IG</a>
+            <a href="#" class="w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center hover:bg-white hover:text-black transition text-xs font-bold">TW</a>
+            <a href="#" class="w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center hover:bg-white hover:text-black transition text-xs font-bold">FB</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+        <p>© 2026 الدون × CR7. جميع الحقوق محفوظة.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition">سياسة الخصوصية</a>
+          <a href="#" class="hover:text-white transition">الشروط والأحكام</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== ADMIN VIEW ===== -->
+<div id="adminView" class="hidden min-h-screen bg-white">
+  <header class="sticky top-0 z-50 bg-black text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-white text-black rounded-full flex items-center justify-center font-black text-lg">A</div>
+        <div>
+          <h1 class="text-lg font-black">لوحة التحكم</h1>
+          <p class="text-[10px] text-gray-400">الدون × CR7</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-sm text-gray-400">مرحباً، Admin</span>
+        <button onclick="switchToUser()" class="bg-white text-black px-5 py-2 text-xs font-bold tracking-wide hover:bg-gray-200 transition">عرض المتجر</button>
+        <button onclick="logoutAdmin()" class="text-red-400 hover:text-red-300 text-sm">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-6 py-10">
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+      <div class="border border-gray-200 p-6">
+        <div class="text-gray-500 text-xs tracking-wide uppercase mb-2">إجمالي المنتجات</div>
+        <div id="adminTotalProducts" class="text-4xl font-black">0</div>
+      </div>
+      <div class="border border-gray-200 p-6">
+        <div class="text-gray-500 text-xs tracking-wide uppercase mb-2">الطلبات الجديدة</div>
+        <div id="adminNewOrders" class="text-4xl font-black text-red-600">0</div>
+      </div>
+      <div class="border border-gray-200 p-6">
+        <div class="text-gray-500 text-xs tracking-wide uppercase mb-2">إجمالي الطلبات</div>
+        <div id="adminTotalOrders" class="text-4xl font-black">0</div>
+      </div>
+      <div class="border border-gray-200 p-6">
+        <div class="text-gray-500 text-xs tracking-wide uppercase mb-2">الزوار النشطين</div>
+        <div class="text-4xl font-black">156</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Add Product Form -->
+      <div class="lg:col-span-1">
+        <div class="border border-gray-200 p-8 sticky top-24">
+          <h3 class="text-xl font-black mb-8 tracking-tight">إضافة منتج جديد</h3>
+          <form id="adminAddForm" class="space-y-6">
+            <div>
+              <label class="block text-xs font-semibold text-gray-500 tracking-wide uppercase mb-2">القسم</label>
+              <select id="adminCategory" class="zara-select" required>
+                <option value="">اختر القسم</option>
+                <option value="new">وصل حديثاً</option>
+                <option value="men">رجالي</option>
+                <option value="women">حريمي</option>
+                <option value="shoes">أحذية</option>
+                <option value="accessories">إكسسوارات</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-500 tracking-wide uppercase mb-2">اسم المنتج</label>
+              <input type="text" id="adminName" placeholder="مثال: جاكيت جلد أسود" class="zara-input" required>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-500 tracking-wide uppercase mb-2">السعر (جنيه مصري)</label>
+              <input type="number" id="adminPrice" placeholder="299" class="zara-input" required min="1">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-500 tracking-wide uppercase mb-2">رابط الصورة (اختياري)</label>
+              <input type="url" id="adminImage" placeholder="https://..." class="zara-input">
+              <p class="text-[11px] text-gray-400 mt-2">اتركه فارغاً لاستخدام صورة افتراضية</p>
+            </div>
+            <button type="submit" class="zara-btn">إضافة المنتج</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="lg:col-span-2">
+        <div class="border border-gray-200 mb-8">
+          <div class="p-6 border-b border-gray-200 flex items-center justify-between flex-wrap gap-4">
+            <h3 class="text-xl font-black tracking-tight">إدارة المنتجات</h3>
+            <div class="flex gap-2 flex-wrap">
+              <button onclick="filterAdmin('all')" class="zara-btn text-xs py-2 px-4">الكل</button>
+              <button onclick="filterAdmin('new')" class="zara-btn-outline text-xs py-2 px-4">جديد</button>
+              <button onclick="filterAdmin('men')" class="zara-btn-outline text-xs py-2 px-4">رجالي</button>
+              <button onclick="filterAdmin('women')" class="zara-btn-outline text-xs py-2 px-4">حريمي</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="zara-table w-full">
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>القسم</th>
+                  <th>السعر</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ORDERS SHEET -->
+        <div class="border border-gray-200">
+          <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+            <h3 class="text-xl font-black tracking-tight">📋 شيت الطلبات</h3>
+            <div class="flex gap-2">
+              <button onclick="exportOrders()" class="zara-btn-outline text-xs py-2 px-4">تصدير CSV</button>
+              <button onclick="clearCompletedOrders()" class="text-xs text-red-500 hover:text-red-700 font-bold">مسح المكتمل</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="zara-table w-full">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>المنتجات</th>
+                  <th>الإجمالي</th>
+                  <th>رقم التليفون</th>
+                  <th>التاريخ</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+          <div id="ordersEmpty" class="p-10 text-center text-gray-400 hidden">
+            <p class="text-sm">لا توجد طلبات بعد</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FIRST TIME SETUP MODAL ===== -->
+<div id="setupModal" class="fixed inset-0 z-[90] hidden">
+  <div class="absolute inset-0 bg-black/70"></div>
+  <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md px-4">
+    <div class="bg-white p-10 shadow-2xl text-center">
+      <div class="flex items-center justify-center gap-2 mb-6">
+        <span class="text-3xl font-black">الدون</span>
+        <span class="text-[10px] font-bold bg-black text-white px-2 py-0.5">CR7</span>
+      </div>
+      <h3 class="text-xl font-black mb-2">إعداد لوحة التحكم</h3>
+      <p class="text-gray-500 text-sm mb-8">أنشئ اسم المستخدم وكلمة المرور الخاصة بك</p>
+      <form id="setupForm" class="space-y-6">
+        <div>
+          <input type="text" id="setupUser" placeholder="اسم المستخدم" class="zara-input" required>
+        </div>
+        <div>
+          <input type="password" id="setupPass" placeholder="كلمة المرور" class="zara-input" required minlength="4">
+        </div>
+        <div>
+          <input type="password" id="setupPassConfirm" placeholder="تأكيد كلمة المرور" class="zara-input" required>
+        </div>
+        <button type="submit" class="zara-btn">حفظ الإعدادات</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div id="loginModal" class="fixed inset-0 z-[60] hidden">
+  <div class="absolute inset-0 bg-black/70" onclick="closeLogin()"></div>
+  <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-sm px-4">
+    <div class="bg-white p-10 shadow-2xl">
+      <div class="text-center mb-8">
+        <div class="flex items-center justify-center gap-2 mb-6">
+          <span class="text-3xl font-black">الدون</span>
+          <span class="text-[10px] font-bold bg-black text-white px-2 py-0.5">CR7</span>
+        </div>
+        <h3 class="text-lg font-black tracking-tight">تسجيل دخول الأدمن</h3>
+        <p class="text-gray-500 text-xs mt-2">أدخل بياناتك للوصول للوحة التحكم</p>
+      </div>
+      <form id="loginForm" class="space-y-6">
+        <div>
+          <input type="text" id="loginUser" placeholder="اسم المستخدم" class="zara-input" required>
+        </div>
+        <div>
+          <input type="password" id="loginPass" placeholder="كلمة المرور" class="zara-input" required>
+        </div>
+        <button type="submit" class="zara-btn">دخول</button>
+      </form>
+      <button onclick="closeLogin()" class="w-full mt-6 text-gray-500 text-xs hover:text-black transition">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div id="cartSidebar" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/50" onclick="toggleCart()"></div>
+  <div class="absolute left-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 translate-x-full" id="cartPanel">
+    <div class="p-6 h-full flex flex-col">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
+        <h3 class="text-lg font-black tracking-tight">سلة التسوق</h3>
+        <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="cartItemsList" class="flex-1 overflow-y-auto space-y-4"></div>
+      <div id="cartEmpty" class="flex-1 flex flex-col items-center justify-center text-gray-400 hidden">
+        <svg class="w-16 h-16 mb-4 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <p class="text-sm">السلة فارغة</p>
+      </div>
+      <div class="border-t border-gray-100 pt-4 mt-4">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-sm text-gray-500">الإجمالي</span>
+          <span id="cartTotalPrice" class="text-2xl font-black">0 ج.م</span>
+        </div>
+        <button onclick="openPhoneModal()" class="zara-btn">إتمام الطلب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PHONE NUMBER MODAL ===== -->
+<div id="phoneModal" class="fixed inset-0 z-[70] hidden">
+  <div class="absolute inset-0 bg-black/70" onclick="closePhoneModal()"></div>
+  <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-sm px-4">
+    <div class="bg-white p-8 shadow-2xl">
+      <div class="text-center mb-6">
+        <h3 class="text-xl font-black tracking-tight mb-2">إتمام الطلب</h3>
+        <p class="text-gray-500 text-xs">أدخل رقم تليفونك وسنتواصل معك على واتساب</p>
+      </div>
+
+      <div id="orderSummary" class="bg-gray-50 p-4 mb-6 text-sm">
+        <!-- Filled by JS -->
+      </div>
+
+      <form id="phoneForm" class="space-y-6">
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 tracking-wide uppercase mb-2">الاسم (اختياري)</label>
+          <input type="text" id="customerName" placeholder="اسمك" class="zara-input">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 tracking-wide uppercase mb-2">رقم التليفون <span class="text-red-500">*</span></label>
+          <input type="tel" id="customerPhone" placeholder="01XXXXXXXXX" class="zara-input" required pattern="01[0-9]{9}">
+          <p class="text-[11px] text-gray-400 mt-1">مثال: 01012345678</p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 tracking-wide uppercase mb-2">ملاحظات (اختياري)</label>
+          <textarea id="customerNotes" placeholder="عنوان، مقاس، أي ملاحظات..." class="zara-input resize-none" rows="2"></textarea>
+        </div>
+        <button type="submit" class="zara-btn">تأكيد الطلب</button>
+      </form>
+      <button onclick="closePhoneModal()" class="w-full mt-4 text-gray-500 text-xs hover:text-black transition">رجوع للسلة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ORDER SUCCESS MODAL ===== -->
+<div id="successModal" class="fixed inset-0 z-[80] hidden">
+  <div class="absolute inset-0 bg-black/70"></div>
+  <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-sm px-4">
+    <div class="bg-white p-10 shadow-2xl text-center">
+      <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 class="text-xl font-black mb-2">تم إرسال طلبك!</h3>
+      <p class="text-gray-500 text-sm mb-6">سنتواصل معك قريباً على واتساب لتأكيد الطلب</p>
+      <button onclick="closeSuccessModal()" class="zara-btn">موافق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="zara-toast"></div>
+
+<!-- Admin Access Button -->
+<button onclick="openLogin()" class="admin-access" title="Admin Login">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+</button>
+
+<script>
+// ===== DATA =====
+const defaultImages = {
+  new: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=400&h=500&fit=crop',
+  men: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&h=500&fit=crop',
+  women: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=500&fit=crop',
+  shoes: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=500&fit=crop',
+  accessories: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&h=500&fit=crop'
+};
+
+let products = {
+  new: [
+    { id: 1, name: 'جاكيت بومبر أسود', price: 1299, image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop' },
+    { id: 2, name: 'فستان ميدي أنيق', price: 899, image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=500&fit=crop' },
+    { id: 3, name: 'حذاء رياضي فاخر', price: 1599, image: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=400&h=500&fit=crop' },
+    { id: 4, name: 'شنطة جلدية', price: 1199, image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=500&fit=crop' }
+  ],
+  men: [
+    { id: 5, name: 'بدلة رسمية زرقاء', price: 2499, image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&h=500&fit=crop' },
+    { id: 6, name: 'قميص أكسفورد أبيض', price: 599, image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=500&fit=crop' },
+    { id: 7, name: 'جينز سليم فيت', price: 799, image: 'https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=400&h=500&fit=crop' },
+    { id: 8, name: 'بلوفر كاشمير', price: 1299, image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&fit=crop' }
+  ],
+  women: [
+    { id: 9, name: 'بليزر أنيق بيج', price: 1799, image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=500&fit=crop' },
+    { id: 10, name: 'تنورة قصيرة', price: 499, image: 'https://images.unsplash.com/photo-1583496661160-fb5886a0ujj?w=400&h=500&fit=crop' },
+    { id: 11, name: 'بلوزة حريرية', price: 699, image: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=400&h=500&fit=crop' },
+    { id: 12, name: 'بنطلون واسع', price: 599, image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&h=500&fit=crop' }
+  ],
+  shoes: [
+    { id: 13, name: 'حذاء كلاسيكي أسود', price: 1199, image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=500&fit=crop' },
+    { id: 14, name: 'سنيكرز أبيض', price: 999, image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=500&fit=crop' },
+    { id: 15, name: 'بوت جلد بني', price: 1499, image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=500&fit=crop' },
+    { id: 16, name: 'صندل صيفي', price: 399, image: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?w=400&h=500&fit=crop' }
+  ],
+  accessories: [
+    { id: 17, name: 'ساعة يد فاخرة', price: 1899, image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=500&fit=crop' },
+    { id: 18, name: 'نظارة شمسية', price: 799, image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=500&fit=crop' },
+    { id: 19, name: 'حزام جلد أسود', price: 349, image: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=400&h=500&fit=crop' },
+    { id: 20, name: 'محفظة صغيرة', price: 249, image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&h=500&fit=crop' }
+  ]
+};
+
+let cart = [];
+let nextId = 21;
+let nextOrderId = 1;
+let adminFilter = 'all';
+
+// Admin credentials - stored in localStorage
+let adminCredentials = JSON.parse(localStorage.getItem('aldon_admin_creds'));
+
+// Orders stored in localStorage
+let orders = JSON.parse(localStorage.getItem('aldon_orders') || '[]');
+if (orders.length > 0) {
+  nextOrderId = Math.max(...orders.map(o => o.id)) + 1;
+}
+
+// ===== SETUP (FIRST TIME) =====
+function checkSetup() {
+  if (!adminCredentials) {
+    document.getElementById('setupModal').classList.remove('hidden');
+  }
+}
+
+document.getElementById('setupForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const user = document.getElementById('setupUser').value.trim();
+  const pass = document.getElementById('setupPass').value;
+  const passConfirm = document.getElementById('setupPassConfirm').value;
+
+  if (pass !== passConfirm) {
+    showToast('كلمات المرور غير متطابقة');
+    return;
+  }
+
+  if (pass.length < 4) {
+    showToast('كلمة المرور يجب أن تكون 4 أحرف على الأقل');
+    return;
+  }
+
+  adminCredentials = { username: user, password: pass };
+  localStorage.setItem('aldon_admin_creds', JSON.stringify(adminCredentials));
+  document.getElementById('setupModal').classList.add('hidden');
+  showToast('تم إنشاء حساب الأدمن بنجاح!');
+});
+
+// ===== RENDER USER =====
+function renderUserProducts() {
+  ['new','men','women','shoes','accessories'].forEach(cat => {
+    const grid = document.getElementById(cat + 'Grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    products[cat].forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card group cursor-pointer';
+      card.innerHTML = `
+        <div class="relative overflow-hidden bg-gray-100 aspect-[3/4] mb-3">
+          <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <button onclick="event.stopPropagation(); addToCart(${p.id}, '${cat}')" class="add-btn absolute bottom-4 right-4 bg-black text-white px-6 py-3 text-xs font-bold tracking-wide">
+            أضف للسلة
+          </button>
+        </div>
+        <h4 class="text-sm font-medium text-gray-900 mb-1">${p.name}</h4>
+        <p class="text-sm font-bold">${p.price.toLocaleString()} ج.م</p>
+      `;
+      grid.appendChild(card);
+    });
+  });
+}
+
+// ===== CART =====
+function addToCart(id, cat) {
+  const product = products[cat].find(p => p.id === id);
+  if (product) {
+    cart.push({...product, cartId: Date.now() + Math.random()});
+    updateCartUI();
+    showToast('تمت الإضافة للسلة');
+  }
+}
+
+function removeFromCart(cartId) {
+  cart = cart.filter(item => item.cartId !== cartId);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  document.getElementById('cartBadge').textContent = cart.length;
+  const list = document.getElementById('cartItemsList');
+  const empty = document.getElementById('cartEmpty');
+
+  if (cart.length === 0) {
+    list.classList.add('hidden');
+    empty.classList.remove('hidden');
+    document.getElementById('cartTotalPrice').textContent = '0 ج.م';
+    return;
+  }
+
+  list.classList.remove('hidden');
+  empty.classList.add('hidden');
+  list.innerHTML = '';
+  let total = 0;
+
+  cart.forEach(item => {
+    total += item.price;
+    const div = document.createElement('div');
+    div.className = 'flex gap-4 border-b border-gray-100 pb-4';
+    div.innerHTML = `
+      <img src="${item.image}" class="w-20 h-24 object-cover">
+      <div class="flex-1 flex flex-col justify-between">
+        <div>
+          <h5 class="font-bold text-sm">${item.name}</h5>
+          <p class="text-gray-500 text-xs">مقاس واحد</p>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-bold">${item.price.toLocaleString()} ج.م</span>
+          <button onclick="removeFromCart(${item.cartId})" class="text-gray-400 hover:text-black text-xs underline transition">حذف</button>
+        </div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+
+  document.getElementById('cartTotalPrice').textContent = total.toLocaleString() + ' ج.م';
+}
+
+function toggleCart() {
+  const sidebar = document.getElementById('cartSidebar');
+  const panel = document.getElementById('cartPanel');
+  if (sidebar.classList.contains('hidden')) {
+    sidebar.classList.remove('hidden');
+    setTimeout(() => panel.classList.remove('translate-x-full'), 10);
+  } else {
+    panel.classList.add('translate-x-full');
+    setTimeout(() => sidebar.classList.add('hidden'), 300);
+  }
+}
+
+// ===== PHONE & ORDER =====
+function openPhoneModal() {
+  if (cart.length === 0) {
+    showToast('السلة فارغة');
+    return;
+  }
+
+  let total = 0;
+  let summaryHTML = '<div class="font-bold mb-2">منتجاتك:</div>';
+  cart.forEach(item => {
+    total += item.price;
+    summaryHTML += `<div class="flex justify-between text-xs py-1"><span>${item.name}</span><span>${item.price.toLocaleString()} ج.م</span></div>`;
+  });
+  summaryHTML += `<div class="border-t pt-2 mt-2 font-bold flex justify-between"><span>الإجمالي</span><span>${total.toLocaleString()} ج.م</span></div>`;
+  document.getElementById('orderSummary').innerHTML = summaryHTML;
+
+  toggleCart();
+  document.getElementById('phoneModal').classList.remove('hidden');
+}
+
+function closePhoneModal() {
+  document.getElementById('phoneModal').classList.add('hidden');
+}
+
+function closeSuccessModal() {
+  document.getElementById('successModal').classList.add('hidden');
+}
+
+document.getElementById('phoneForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById('customerName').value || 'عميل';
+  const phone = document.getElementById('customerPhone').value;
+  const notes = document.getElementById('customerNotes').value;
+
+  if (!phone || !/^01[0-9]{9}$/.test(phone)) {
+    showToast('رقم تليفون غير صحيح');
+    return;
+  }
+
+  let total = 0;
+  cart.forEach(item => total += item.price);
+
+  const order = {
+    id: nextOrderId++,
+    items: cart.map(item => ({name: item.name, price: item.price})),
+    total: total,
+    customerName: name,
+    phone: phone,
+    notes: notes,
+    date: new Date().toLocaleString('ar-EG'),
+    status: 'new'
+  };
+
+  orders.unshift(order);
+  localStorage.setItem('aldon_orders', JSON.stringify(orders));
+
+  cart = [];
+  updateCartUI();
+  closePhoneModal();
+  document.getElementById('successModal').classList.remove('hidden');
+
+  if (!document.getElementById('adminView').classList.contains('hidden')) {
+    renderOrdersTable();
+    updateOrderStats();
+  }
+});
+
+// ===== ADMIN LOGIN =====
+function openLogin() {
+  // Check if setup is needed
+  if (!adminCredentials) {
+    document.getElementById('setupModal').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('loginModal').classList.remove('hidden');
+}
+
+function closeLogin() {
+  document.getElementById('loginModal').classList.add('hidden');
+}
+
+document.getElementById('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+
+  if (!adminCredentials) {
+    showToast('لم يتم إعداد حساب الأدمن بعد');
+    return;
+  }
+
+  if (user === adminCredentials.username && pass === adminCredentials.password) {
+    closeLogin();
+    document.getElementById('userView').classList.add('hidden');
+    document.getElementById('adminView').classList.remove('hidden');
+    renderAdminTable();
+    renderOrdersTable();
+    updateAdminStats();
+    updateOrderStats();
+    showToast('مرحباً أيها الأدمن');
+  } else {
+    showToast('بيانات غير صحيحة');
+  }
+});
+
+function switchToUser() {
+  document.getElementById('adminView').classList.add('hidden');
+  document.getElementById('userView').classList.remove('hidden');
+  renderUserProducts();
+}
+
+function logoutAdmin() {
+  document.getElementById('adminView').classList.add('hidden');
+  document.getElementById('userView').classList.remove('hidden');
+  showToast('تم تسجيل الخروج');
+}
+
+function renderAdminTable() {
+  const tbody = document.getElementById('adminTableBody');
+  tbody.innerHTML = '';
+  let allProducts = [];
+
+  Object.keys(products).forEach(cat => {
+    products[cat].forEach(p => {
+      if (adminFilter === 'all' || adminFilter === cat) {
+        allProducts.push({...p, category: cat});
+      }
+    });
+  });
+
+  allProducts.forEach(p => {
+    const catLabels = {new: 'جديد', men: 'رجالي', women: 'حريمي', shoes: 'أحذية', accessories: 'إكسسوارات'};
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>
+        <div class="flex items-center gap-3">
+          <img src="${p.image}" class="w-12 h-12 object-cover">
+          <span class="font-medium">${p.name}</span>
+        </div>
+      </td>
+      <td><span class="text-xs font-semibold bg-gray-100 px-3 py-1">${catLabels[p.category] || p.category}</span></td>
+      <td class="font-bold">${p.price.toLocaleString()} ج.م</td>
+      <td>
+        <button onclick="deleteProduct(${p.id}, '${p.category}')" class="text-red-500 hover:text-red-700 text-sm font-bold transition">حذف</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function filterAdmin(cat) {
+  adminFilter = cat;
+  renderAdminTable();
+}
+
+function updateAdminStats() {
+  let total = 0;
+  Object.values(products).forEach(arr => total += arr.length);
+  document.getElementById('adminTotalProducts').textContent = total;
+}
+
+function updateOrderStats() {
+  document.getElementById('adminTotalOrders').textContent = orders.length;
+  const newOrders = orders.filter(o => o.status === 'new').length;
+  document.getElementById('adminNewOrders').textContent = newOrders;
+}
+
+document.getElementById('adminAddForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const cat = document.getElementById('adminCategory').value;
+  const name = document.getElementById('adminName').value;
+  const price = parseInt(document.getElementById('adminPrice').value);
+  const img = document.getElementById('adminImage').value;
+
+  if (!cat || !name || !price) return;
+
+  products[cat].push({
+    id: nextId++,
+    name: name,
+    price: price,
+    image: img || defaultImages[cat]
+  });
+
+  renderAdminTable();
+  updateAdminStats();
+  e.target.reset();
+  showToast('تم إضافة المنتج');
+});
+
+function deleteProduct(id, cat) {
+  if (!confirm('هل أنت متأكد من حذف هذا المنتج؟')) return;
+  products[cat] = products[cat].filter(p => p.id !== id);
+  renderAdminTable();
+  updateAdminStats();
+  showToast('تم حذف المنتج');
+}
+
+// ===== ORDERS TABLE =====
+function renderOrdersTable() {
+  const tbody = document.getElementById('ordersTableBody');
+  const emptyDiv = document.getElementById('ordersEmpty');
+
+  if (orders.length === 0) {
+    tbody.innerHTML = '';
+    emptyDiv.classList.remove('hidden');
+    return;
+  }
+
+  emptyDiv.classList.add('hidden');
+  tbody.innerHTML = '';
+
+  orders.forEach(order => {
+    const statusClass = order.status === 'new' ? 'order-status-new' : 
+                        order.status === 'contacted' ? 'order-status-contacted' : 'order-status-done';
+    const statusText = order.status === 'new' ? 'جديد' : 
+                       order.status === 'contacted' ? 'تم التواصل' : 'مكتمل';
+
+    const itemsText = order.items.map(i => i.name).join('، ');
+
+    const tr = document.createElement('tr');
+    tr.className = 'order-row';
+    tr.innerHTML = `
+      <td class="font-bold">#${order.id}</td>
+      <td>
+        <div class="max-w-[200px] truncate text-xs" title="${itemsText}">${itemsText}</div>
+        <div class="text-xs text-gray-400">${order.items.length} منتج</div>
+      </td>
+      <td class="font-bold">${order.total.toLocaleString()} ج.م</td>
+      <td>
+        <a href="https://wa.me/20${order.phone.substring(1)}" target="_blank" class="text-blue-600 hover:underline font-bold text-sm">
+          ${order.phone}
+        </a>
+      </td>
+      <td class="text-xs text-gray-500">${order.date}</td>
+      <td><span class="${statusClass}">${statusText}</span></td>
+      <td>
+        <div class="flex gap-2">
+          ${order.status === 'new' ? `<button onclick="updateOrderStatus(${order.id}, 'contacted')" class="text-xs bg-gray-100 hover:bg-gray-200 px-2 py-1 transition">تواصل</button>` : ''}
+          ${order.status !== 'done' ? `<button onclick="updateOrderStatus(${order.id}, 'done')" class="text-xs bg-black text-white hover:bg-gray-800 px-2 py-1 transition">مكتمل</button>` : ''}
+          <button onclick="deleteOrder(${order.id})" class="text-xs text-red-500 hover:text-red-700 transition">حذف</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function updateOrderStatus(orderId, status) {
+  const order = orders.find(o => o.id === orderId);
+  if (order) {
+    order.status = status;
+    localStorage.setItem('aldon_orders', JSON.stringify(orders));
+    renderOrdersTable();
+    updateOrderStats();
+    showToast('تم تحديث حالة الطلب');
+  }
+}
+
+function deleteOrder(orderId) {
+  if (!confirm('هل أنت متأكد من حذف هذا الطلب؟')) return;
+  orders = orders.filter(o => o.id !== orderId);
+  localStorage.setItem('aldon_orders', JSON.stringify(orders));
+  renderOrdersTable();
+  updateOrderStats();
+  showToast('تم حذف الطلب');
+}
+
+function clearCompletedOrders() {
+  if (!confirm('هل أنت متأكد من مسح الطلبات المكتملة؟')) return;
+  orders = orders.filter(o => o.status !== 'done');
+  localStorage.setItem('aldon_orders', JSON.stringify(orders));
+  renderOrdersTable();
+  updateOrderStats();
+  showToast('تم مسح الطلبات المكتملة');
+}
+
+function exportOrders() {
+  if (orders.length === 0) {
+    showToast('لا توجد طلبات للتصدير');
+    return;
+  }
+
+  let csv = 'رقم الطلب,المنتجات,الإجمالي,رقم التليفون,الاسم,التاريخ,الحالة,ملاحظات\n';
+  orders.forEach(o => {
+    const items = o.items.map(i => i.name).join(' | ');
+    const status = o.status === 'new' ? 'جديد' : o.status === 'contacted' ? 'تم التواصل' : 'مكتمل';
+    csv += `${o.id},"${items}",${o.total},${o.phone},${o.customerName},${o.date},${status},"${o.notes || ''}"\n`;
+  });
+
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `aldon_orders_${new Date().toISOString().split('T')[0]}.csv`;
+  link.click();
+  showToast('تم تصدير الطلبات');
+}
+
+// ===== UTILS =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function toggleMobileMenu() {
+  showToast('القائمة الجانبية');
+}
+
+// ===== INIT =====
+checkSetup();
+renderUserProducts();
+</script>
+</body>
+</html>
